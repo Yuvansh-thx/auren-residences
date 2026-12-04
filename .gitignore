@@ -19,3 +19,5 @@ data/*.db-shm
 
 # macOS
 .DS_Store
+.vercel
+.env*
