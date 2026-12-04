@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: "Cormorant Garamond", "Didot", "Times New Roman", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-canvas: #f6f4ef;
+  --bg-surface: #ece8df;
+  --bg-card: #ffffff;
+  --text-primary: #1f1d1a;
+  --text-secondary: #5c574f;
+  --accent-bronze: #b89362;
+  --accent-bronze-light: #d7b685;
+  --hairline: rgba(31, 29, 26, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-tech {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Continuous Architectural Animations */
+@keyframes slow-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ken-burns-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes grid-scroll {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes shimmer-wave {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-marquee {
+  animation: slow-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ken-burns {
+  animation: ken-burns-drift 22s ease-in-out infinite;
+}
+
+.animate-grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(184, 147, 98, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 147, 98, 0.09) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-scroll 18s linear infinite;
+}
+
+.animate-grid-drift-dark {
+  background-image:
+    linear-gradient(to right, rgba(215, 182, 133, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 182, 133, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-scroll 18s linear infinite;
+}
+
+.animate-beam-path {
+  stroke-dasharray: 280 920;
+  animation: beam-sweep 7.5s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 147, 98, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 147, 98, 0.65);
+}
